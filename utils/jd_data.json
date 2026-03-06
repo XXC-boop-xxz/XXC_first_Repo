@@ -1,0 +1,202 @@
+[
+  {
+    "product_id": "100063993361",
+    "product_name": "苹果（Apple）iPhone 15 Pro Max 256GB 深空黑色",
+    "category": "手机",
+    "price": 9999.00,
+    "sales_volume": 28450,
+    "hot_value": 1850000
+  },
+  {
+    "product_id": "100047815699",
+    "product_name": "华为（HUAWEI）Mate 60 Pro 12GB+256GB 雅川青",
+    "category": "手机",
+    "price": 6999.00,
+    "sales_volume": 32100,
+    "hot_value": 1750000
+  },
+  {
+    "product_id": "100091718311",
+    "product_name": "小米 14 Ultra 徕卡光学全焦段徕卡专业摄影旗舰 12GB+256GB",
+    "category": "手机",
+    "price": 5999.00,
+    "sales_volume": 17800,
+    "hot_value": 1420000
+  },
+  {
+    "product_id": "100092771745",
+    "product_name": "迪奥（Dior）烈艳蓝金唇膏 1.0g #999 正红色",
+    "category": "美妆",
+    "price": 880.00,
+    "sales_volume": 12400,
+    "hot_value": 980000
+  },
+  {
+    "product_id": "100099179724",
+    "product_name": "兰蔻（LANCOME）小黑瓶精华肌底液100ml",
+    "category": "美妆",
+    "price": 790.00,
+    "sales_volume": 15600,
+    "hot_value": 890000
+  },
+  {
+    "product_id": "100090605827",
+    "product_name": "雅诗兰黛（Estée Lauder）小棕瓶特润修护精华露100ml",
+    "category": "美妆",
+    "price": 630.00,
+    "sales_volume": 18900,
+    "hot_value": 820000
+  },
+  {
+    "product_id": "100087126911",
+    "product_name": "AirPods Pro 2代 主动降噪无线蓝牙耳机 MagSafe充电盒",
+    "category": "数码",
+    "price": 1899.00,
+    "sales_volume": 23400,
+    "hot_value": 1650000
+  },
+  {
+    "product_id": "100098612341",
+    "product_name": "华为（HUAWEI）FreeBuds Pro 3 无线降噪耳机",
+    "category": "数码",
+    "price": 1099.00,
+    "sales_volume": 19800,
+    "hot_value": 1380000
+  },
+  {
+    "product_id": "100080908021",
+    "product_name": "戴森（Dyson）V15 Detect 无绳吸尘器",
+    "category": "家电",
+    "price": 4990.00,
+    "sales_volume": 6800,
+    "hot_value": 720000
+  },
+  {
+    "product_id": "100095123456",
+    "product_name": "索尼（Sony）WH-1000XM5 无线蓝牙降噪耳机 黑色",
+    "category": "数码",
+    "price": 2399.00,
+    "sales_volume": 9100,
+    "hot_value": 890000
+  },
+  {
+    "product_id": "100070456789",
+    "product_name": "优衣库（UNIQLO）纯棉圆领T恤 男女款 夏季透气",
+    "category": "服饰",
+    "price": 99.00,
+    "sales_volume": 45600,
+    "hot_value": 1250000
+  },
+  {
+    "product_id": "100089876543",
+    "product_name": "耐克（Nike）Air Max 运动鞋 男款 透气舒适",
+    "category": "服饰",
+    "price": 799.00,
+    "sales_volume": 22300,
+    "hot_value": 980000
+  },
+  {
+    "product_id": "100071234567",
+    "product_name": "三只松鼠坚果礼盒 坚果炒货零食大礼包 500g",
+    "category": "食品",
+    "price": 68.00,
+    "sales_volume": 89200,
+    "hot_value": 1800000
+  },
+  {
+    "product_id": "100092345678",
+    "product_name": "瑞幸（Luckin Coffee）咖啡挂耳包 10条装 中深度烘焙",
+    "category": "食品",
+    "price": 29.90,
+    "sales_volume": 32100,
+    "hot_value": 950000
+  },
+  {
+    "product_id": "100083456789",
+    "product_name": "小米（MI）智能手环 8 NFC版 多彩运动版",
+    "category": "数码",
+    "price": 199.00,
+    "sales_volume": 35600,
+    "hot_value": 1180000
+  },
+  {
+    "product_id": "100094567890",
+    "product_name": "Adidas 阿迪达斯 运动套装 男款 透气速干",
+    "category": "服饰",
+    "price": 499.00,
+    "sales_volume": 15400,
+    "hot_value": 890000
+  },
+  {
+    "product_id": "100075678901",
+    "product_name": "飞利浦（PHILIPS）3系电动牙刷声波震动牙刷 HX3216/06",
+    "category": "家电",
+    "price": 299.00,
+    "sales_volume": 12800,
+    "hot_value": 780000
+  },
+  {
+    "product_id": "100096789012",
+    "product_name": "欧莱雅（L'Oréal）复颜视黄醇精粹精华液30ml",
+    "category": "美妆",
+    "price": 498.00,
+    "sales_volume": 9800,
+    "hot_value": 720000
+  },
+  {
+    "product_id": "100087890123",
+    "product_name": "海尔（Haier）双门冰箱 208L 一级能效 节省空间",
+    "category": "家电",
+    "price": 1999.00,
+    "sales_volume": 4600,
+    "hot_value": 650000
+  },
+  {
+    "product_id": "100098901234",
+    "product_name": "Levi's 李维斯 501 直筒牛仔裤 男经典款",
+    "category": "服饰",
+    "price": 899.00,
+    "sales_volume": 6800,
+    "hot_value": 580000
+  },
+  {
+    "product_id": "100079012345",
+    "product_name": "SK-II 护肤精华露 230ml",
+    "category": "美妆",
+    "price": 2680.00,
+    "sales_volume": 3200,
+    "hot_value": 680000
+  },
+  {
+    "product_id": "100089012345",
+    "product_name": "罗技（Logitech）MX Master 3S 无线蓝牙鼠标 多设备",
+    "category": "数码",
+    "price": 699.00,
+    "sales_volume": 7600,
+    "hot_value": 620000
+  },
+  {
+    "product_id": "100090123456",
+    "product_name": "星巴克（Starbucks）咖啡豆 中度烘焙 整豆 1磅",
+    "category": "食品",
+    "price": 168.00,
+    "sales_volume": 5400,
+    "hot_value": 580000
+  },
+  {
+    "product_id": "100091123456",
+    "product_name": "戴森（Dyson）Supersonic 吹风机 HD08 享野红色",
+    "category": "家电",
+    "price": 2890.00,
+    "sales_volume": 2100,
+    "hot_value": 520000
+  },
+  {
+    "product_id": "100092123456",
+    "product_name": "Under Armour 安德玛 男款短袖训练T恤 速干透气",
+    "category": "服饰",
+    "price": 199.00,
+    "sales_volume": 8900,
+    "hot_value": 550000
+  }
+]

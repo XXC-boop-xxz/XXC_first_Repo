@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抖音电商热点平台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Scan line overlay -->
+<div class="scanline"></div>
+
+<!-- Login Screen -->
+<div id="login-screen">
+  <canvas id="login-canvas"></canvas>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-glyph">⚡</div>
+      <h1>热点数据平台</h1>
+      <p class="login-subtitle">DOUYIN E-COMMERCE HOT DATA SYSTEM</p>
+    </div>
+    <form id="login-form" autocomplete="off">
+      <div class="form-group">
+        <label>用户名</label>
+        <input type="text" id="login-username" placeholder="请输入用户名">
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" id="login-password" placeholder="请输入密码">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+        <span class="btn-text">登 录</span>
+      </button>
+      <p id="login-error" class="error-text"></p>
+    </form>
+    <p class="login-hint">默认账号 admin / admin123</p>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app">
+
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon-sm">⚡</span>
+      <span class="logo-text-sm">热点平台</span>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span><span class="nav-label">仪表盘</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="analysis" onclick="navigate('analysis')">
+        <span class="nav-icon">🔥</span><span class="nav-label">热点分析</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="trends" onclick="navigate('trends')">
+        <span class="nav-icon">📈</span><span class="nav-label">趋势图表</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="search" onclick="navigate('search')">
+        <span class="nav-icon">🔍</span><span class="nav-label">数据搜索</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="export" onclick="navigate('export')">
+        <span class="nav-icon">💾</span><span class="nav-label">数据导出</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="settings" onclick="navigate('settings')">
+        <span class="nav-icon">⚙️</span><span class="nav-label">系统设置</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="predict" onclick="navigate('predict')">
+        <span class="nav-icon">🔮</span><span class="nav-label">热度预测</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="wordcloud" onclick="navigate('wordcloud')">
+        <span class="nav-icon">☁️</span><span class="nav-label">词云分析</span>
+        <span class="nav-active-bar"></span>
+      </li>
+      <li class="nav-item" data-page="warehouse" onclick="navigate('warehouse')">
+        <span class="nav-icon">🗄️</span><span class="nav-label">数据仓库</span>
+        <span class="nav-active-bar"></span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="user-dot"></span>
+        <span id="sidebar-username">—</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">退出</button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main id="content">
+
+    <!-- ── Dashboard ── -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">实时仪表盘</h1>
+          <p class="page-subtitle">掌握抖音电商热点实时动态</p>
+        </div>
+        <button class="btn btn-secondary" onclick="loadDashboard()">↻ 刷新数据</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-cyan">
+          <div class="kpi-bg-icon">🗃️</div>
+          <div class="kpi-label">总记录数</div>
+          <div class="kpi-value" id="kpi-total">—</div>
+          <div class="kpi-bar"></div>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-bg-icon">📦</div>
+          <div class="kpi-label">独立商品数</div>
+          <div class="kpi-value" id="kpi-unique">—</div>
+          <div class="kpi-bar"></div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-bg-icon">🕐</div>
+          <div class="kpi-label">最近更新</div>
+          <div class="kpi-value kpi-sm" id="kpi-update">—</div>
+          <div class="kpi-bar"></div>
+        </div>
+        <div class="kpi-card kpi-pink">
+          <div class="kpi-bg-icon">⚠️</div>
+          <div class="kpi-label">错误次数</div>
+          <div class="kpi-value" id="kpi-errors">—</div>
+          <div class="kpi-bar"></div>
+        </div>
+      </div>
+      <div class="chart-grid two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-dot cyan"></span>Top 10 热门商品</div>
+          <div id="chart-top" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-dot purple"></span>品类热度分布</div>
+          <div id="chart-pie" class="chart-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Analysis ── -->
+    <div id="page-analysis" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">热点分析</h1>
+          <p class="page-subtitle">识别爆款商品与排名变化趋势</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group">
+            <label class="ctrl-label">品类筛选</label>
+            <select id="analysis-category" class="ctrl-select" onchange="loadAnalysis()">
+              <option value="">全部品类</option>
+            </select>
+          </div>
+          <div class="ctrl-group" style="flex:2">
+            <label class="ctrl-label">热度阈值：<span id="threshold-val" class="accent-text">80</span>%（高于此分位为热点）</label>
+            <input type="range" id="threshold" class="ctrl-range" min="50" max="95" value="80" step="5"
+              oninput="document.getElementById('threshold-val').textContent=this.value"
+              onchange="loadAnalysis()">
+          </div>
+        </div>
+      </div>
+      <div class="chart-grid two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-dot pink"></span>热点散点图（热度 × 销量）</div>
+          <div id="chart-scatter" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-dot green"></span>排名变化对比</div>
+          <div id="rank-table-container" class="table-scroll"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot cyan"></span>热点商品列表</div>
+        <div id="hot-products-table" class="table-scroll"></div>
+      </div>
+    </div>
+
+    <!-- ── Trends ── -->
+    <div id="page-trends" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">趋势图表</h1>
+          <p class="page-subtitle">热度随时间变化分析</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group" style="flex:3">
+            <label class="ctrl-label">选择商品（最多5个）</label>
+            <div id="product-tags" class="tag-container"></div>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="loadTrendLine()">查看趋势</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot cyan"></span>热度折线趋势图</div>
+        <div id="chart-line" class="chart-box chart-box-tall"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot purple"></span>热度柱状对比</div>
+        <div class="controls-row" style="margin-bottom:16px">
+          <div class="ctrl-group">
+            <label class="ctrl-label">品类</label>
+            <select id="bar-category" class="ctrl-select" onchange="loadTrendBar()">
+              <option value="">全部品类</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">数量</label>
+            <select id="bar-n" class="ctrl-select" onchange="loadTrendBar()">
+              <option value="5">Top 5</option>
+              <option value="10" selected>Top 10</option>
+              <option value="15">Top 15</option>
+              <option value="20">Top 20</option>
+            </select>
+          </div>
+        </div>
+        <div id="chart-bar" class="chart-box chart-box-tall"></div>
+      </div>
+    </div>
+
+    <!-- ── Search ── -->
+    <div id="page-search" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">数据搜索</h1>
+          <p class="page-subtitle">多条件精准筛选查询</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group" style="flex:2">
+            <label class="ctrl-label">关键词</label>
+            <input type="text" id="search-keyword" class="ctrl-input" placeholder="输入商品名称关键词"
+              onkeydown="if(event.key==='Enter')doSearch()">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">品类</label>
+            <select id="search-category" class="ctrl-select">
+              <option value="">全部</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">开始日期</label>
+            <input type="date" id="search-start" class="ctrl-input">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">结束日期</label>
+            <input type="date" id="search-end" class="ctrl-input">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="doSearch()">搜索</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div id="search-info" class="result-info"></div>
+        <div id="search-table" class="table-scroll"></div>
+      </div>
+    </div>
+
+    <!-- ── Export ── -->
+    <div id="page-export" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">数据导出</h1>
+          <p class="page-subtitle">导出分析结果为 CSV / JSON 格式</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group" style="flex:2">
+            <label class="ctrl-label">关键词</label>
+            <input type="text" id="export-keyword" class="ctrl-input" placeholder="留空导出全部">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">品类</label>
+            <select id="export-category" class="ctrl-select"><option value="">全部</option></select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">开始日期</label>
+            <input type="date" id="export-start" class="ctrl-input">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">结束日期</label>
+            <input type="date" id="export-end" class="ctrl-input">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">&nbsp;</label>
+            <button class="btn btn-secondary" onclick="previewExport()">预 览</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="export-preview-card" style="display:none">
+        <div class="card-header"><span class="card-dot cyan"></span>数据预览</div>
+        <div id="export-info" class="result-info"></div>
+        <div id="export-table" class="table-scroll"></div>
+        <div class="export-btns">
+          <button class="btn btn-primary" onclick="doExport('csv')">⬇ 下载 CSV</button>
+          <button class="btn btn-outline" onclick="doExport('json')">⬇ 下载 JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Settings ── -->
+    <div id="page-settings" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">系统设置</h1>
+          <p class="page-subtitle">调度管理 · 账号管理 · 运行日志</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-dot cyan"></span>定时任务</div>
+          <div class="status-panel">
+            <div class="status-row">
+              <span class="status-lbl">调度器状态</span>
+              <span id="sched-status" class="badge badge-off">检测中...</span>
+            </div>
+            <div class="status-row">
+              <span class="status-lbl">下次执行</span>
+              <span id="sched-next" class="status-val">—</span>
+            </div>
+            <div class="status-row">
+              <span class="status-lbl">总记录数</span>
+              <span id="sched-total" class="status-val">—</span>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-primary" onclick="triggerFetch()">⚡ 立即抓取</button>
+            <button class="btn btn-outline" id="sched-toggle-btn" onclick="toggleScheduler()">—</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-dot purple"></span>修改密码</div>
+          <form onsubmit="changePassword(event)">
+            <div class="form-group"><label>原密码</label><input type="password" id="old-pw" class="ctrl-input" required></div>
+            <div class="form-group"><label>新密码</label><input type="password" id="new-pw" class="ctrl-input" minlength="6" required></div>
+            <div class="form-group"><label>确认新密码</label><input type="password" id="confirm-pw" class="ctrl-input" required></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">修改密码</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-dot green"></span>新增用户</div>
+          <form onsubmit="addUser(event)">
+            <div class="form-group"><label>用户名</label><input type="text" id="new-username" class="ctrl-input" required></div>
+            <div class="form-group"><label>密码</label><input type="password" id="new-user-pw" class="ctrl-input" minlength="6" required></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">创建用户</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="card-header"><span class="card-dot pink"></span>抓取日志</div>
+        <div id="logs-table" class="table-scroll"></div>
+      </div>
+    </div>
+
+    <!-- ── Predict ── -->
+    <div id="page-predict" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">热度预测</h1>
+          <p class="page-subtitle">基于时间序列模型预测未来热度走势（Holt 指数平滑 / 线性回归）</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group" style="flex:2">
+            <label class="ctrl-label">选择商品</label>
+            <select id="predict-product" class="ctrl-select"></select>
+          </div>
+          <div class="ctrl-group" style="flex:2">
+            <label class="ctrl-label">预测天数：<span id="predict-days-val" class="accent-text">7</span> 天</label>
+            <input type="range" id="predict-days" class="ctrl-range" min="3" max="30" value="7"
+              oninput="document.getElementById('predict-days-val').textContent=this.value">
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="runPredict()">生成预测</button>
+          </div>
+        </div>
+      </div>
+      <div id="predict-kpis" style="display:none">
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px">
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-bg-icon">🔮</div>
+            <div class="kpi-label">预测算法</div>
+            <div class="kpi-value kpi-sm" id="predict-method">—</div>
+            <div class="kpi-bar"></div>
+          </div>
+          <div class="kpi-card kpi-cyan">
+            <div class="kpi-bg-icon">📊</div>
+            <div class="kpi-label">预测峰值</div>
+            <div class="kpi-value kpi-sm" id="predict-peak">—</div>
+            <div class="kpi-bar"></div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-bg-icon">📈</div>
+            <div class="kpi-label">预测趋势</div>
+            <div class="kpi-value kpi-sm" id="predict-trend-val">—</div>
+            <div class="kpi-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot purple"></span>热度预测图（实线=历史数据，虚线=预测值，阴影=置信区间）</div>
+        <div id="chart-predict" class="chart-box chart-box-tall"></div>
+      </div>
+    </div>
+
+    <!-- ── WordCloud ── -->
+    <div id="page-wordcloud" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">词云分析</h1>
+          <p class="page-subtitle">商品名称 jieba 分词 · 热度加权词频分析</p>
+        </div>
+      </div>
+      <div class="card controls-card">
+        <div class="controls-row">
+          <div class="ctrl-group">
+            <label class="ctrl-label">品类筛选</label>
+            <select id="wc-category" class="ctrl-select">
+              <option value="">全部品类</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="loadWordCloud()">生成词云</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot cyan"></span>关键词词云（字号大小 = 热度权重）</div>
+        <div id="wordcloud-container" class="wc-container">
+          <p style="color:var(--text-dim)">点击「生成词云」开始分析</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot pink"></span>关键词热度排行</div>
+        <div id="chart-keywords" class="chart-box"></div>
+      </div>
+    </div>
+
+    <!-- ── Warehouse ── -->
+    <div id="page-warehouse" class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">数据仓库</h1>
+          <p class="page-subtitle">ODS → DWD → DWS → ADS 数据分层架构</p>
+        </div>
+        <button class="btn btn-primary" onclick="runETL()">⚡ 运行 ETL 管道</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot cyan"></span>数据仓库架构图</div>
+        <div class="dw-arch">
+          <div class="dw-node dw-ods">
+            <div class="dw-node-title">ODS</div>
+            <div class="dw-node-sub">原始数据层</div>
+            <div class="dw-node-desc" id="dw-ods-count">— 条</div>
+          </div>
+          <div class="dw-arrow-wrap">
+            <div class="dw-arrow-line"></div>
+            <div class="dw-arrow-label">清洗标准化</div>
+          </div>
+          <div class="dw-node dw-dwd">
+            <div class="dw-node-title">DWD</div>
+            <div class="dw-node-sub">数据明细层</div>
+            <div class="dw-node-desc" id="dw-dwd-count">— 条</div>
+          </div>
+          <div class="dw-arrow-wrap">
+            <div class="dw-arrow-line"></div>
+            <div class="dw-arrow-label">按日聚合</div>
+          </div>
+          <div class="dw-node dw-dws">
+            <div class="dw-node-title">DWS</div>
+            <div class="dw-node-sub">数据汇总层</div>
+            <div class="dw-node-desc" id="dw-dws-count">— 条</div>
+          </div>
+          <div class="dw-arrow-wrap">
+            <div class="dw-arrow-line"></div>
+            <div class="dw-arrow-label">生成榜单</div>
+          </div>
+          <div class="dw-node dw-ads">
+            <div class="dw-node-title">ADS</div>
+            <div class="dw-node-sub">应用数据层</div>
+            <div class="dw-node-desc" id="dw-ads-count">— 条</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="layer-tabs">
+          <button class="layer-tab active" onclick="showLayer('ods',this)">ODS 原始层</button>
+          <button class="layer-tab" onclick="showLayer('dwd',this)">DWD 明细层</button>
+          <button class="layer-tab" onclick="showLayer('dws',this)">DWS 汇总层</button>
+          <button class="layer-tab" onclick="showLayer('ads',this)">ADS 应用层</button>
+        </div>
+        <div id="layer-table" class="table-scroll" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

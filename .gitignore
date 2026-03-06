@@ -1,0 +1,24 @@
+# 数据库文件
+*.db
+*.sqlite
+
+# 导出文件
+exports/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 环境变量
+.env
+.env.*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
